@@ -25,6 +25,11 @@ quarto render book    # one-off build into book/_site/
 - `book/assets/` — logo, favicon, and version selector.
 - `book/styles.scss` — brand colours and image styling.
 
+Screenshot generation tools live in the application repository under
+`screenshots/get_screenshots.py`, with instructions in `screenshots/README.md` there.
+Generated images and review galleries also live in the application's `screenshots/` directory.
+Only the approved website images are stored here, under `book/images/media/`.
+
 ## Publishing
 
 The site keeps the newest manual at the root URL and stores each released
@@ -34,12 +39,19 @@ manual under `/versions/<version>/`.
 - Pushing a version tag such as `v2.9.0` runs the `Publish manual` workflow.
 - The workflow publishes Latest, creates `/versions/2.9.0/`, and adds the
   version to the manifest while preserving previous versions and their entries.
-  The version dropdown is currently hidden, and the 2.8.0 web snapshot is retired.
+  The manual-version dropdown selects released HTML manuals; Previous versions links older PDFs.
+  The 2.8.0 web snapshot is retired.
+- Publishing refreshes the version dropdown in archived HTML manuals using
+  `scripts/update_archive_navigation.py`, without rebuilding their documentation.
 - Publishing a GitHub Release is optional and does not trigger another deployment.
 
 ### Release a new manual version
 
-1. Update the files under `book/` and preview them locally.
+1. Update the files under `book/` and preview them locally. Set `data-version` in
+   `book/assets/version-selector.html` to the release version and add that version
+   first in `book/versions.json`. Local builds copy older snapshots from the cached
+   `origin/gh-pages` branch so the dropdown can switch back to the current preview.
+   Run `git fetch origin gh-pages` first if those snapshots are unavailable or outdated.
 2. Commit and push the finished documentation and workflow to `main`.
 3. Create and push a version tag from that exact commit:
 

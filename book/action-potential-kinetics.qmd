@@ -13,6 +13,8 @@ title: "Action potential kinetics"
 
 Options for automatic detection and manual selection of APs are available. For details on automatic spike detection, see [*Action potential counting*](action-potential-counting.qmd).
 
+Use the [Records to Analyze](analysis-overview.qmd#records-to-analyze){.ui-label} box at the bottom of the analysis panel to restrict analysis to a range of records.
+
 ## Action potential detection
 
 The action potential kinetics algorithm first identifies the action potential peak, calculates the threshold, and then calculates the additional kinetic measures. AP peaks are detected using the same spike-detection methods and settings as [*Action potential counting*](action-potential-counting.qmd#spike-detection-methods), including the amplitude, rise, fall, width, and minimum-distance criteria. Changes to these detection settings therefore apply to both analyses.
@@ -99,7 +101,7 @@ Set the periods after the AP peak in which to search for the fast and medium aft
 
 The mAHP is defined as the voltage during period after the AP peak. To measure the voltage sag at the end of a current injection, to which mAHP sometimes refers, see [*Sag and hump analysis*](input-resistance.qmd#sag-and-hump-analysis) in *Input resistance*.
 
-[Reset to Defaults]{.ui-label} restores the default Action Potential Kinetics options. [Save as Default]{.ui-label} saves the current options as the defaults for future use.
+[Reset to Defaults]{.ui-label} restores the default *Action Potential Kinetics* options. [Save as Default]{.ui-label} saves the current options as the defaults for future use.
 
 ## Phase plot analysis
 

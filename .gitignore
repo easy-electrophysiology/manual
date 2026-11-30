@@ -9,3 +9,7 @@ _full.md
 _split.py
 
 **/*.quarto_ipynb
+
+# Python build-script caches
+__pycache__/
+*.pyc

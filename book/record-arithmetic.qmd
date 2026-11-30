@@ -2,8 +2,6 @@
 title: "Record arithmetic"
 ---
 
-![[Record Arithmetic]{.ui-label} window. Enter one mathematical expression per row to generate new records from existing records.](images/media/data-tools-record-arithmetic.png)
-
 Record arithmetic ([Data]{.ui-label} › [Record Arithmetic]{.ui-label}) provides the option to perform arithmetic operations pointwise across records e.g. add two records together, sample-by-sample.
 
 Record Arithmetic can be performed by a flexible interface that takes text input. Records are referred to with the `r` prefix, and permitted mathematical operations are the addition (`+`), subtraction (`-`), multiplication (`*`) and division (`/`), and brackets. For example, to add the first and second record: `r1+r2`. To calculate the average of the 2^nd^, 3^rd^ and 4^th^ records: `(r2+r3+r4)/3`.

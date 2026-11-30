@@ -112,7 +112,7 @@ $$
 a_0 + a_1x + \cdots + a_nx^n
 $$
 
-## Spike frequency accommodation
+## Spike frequency accommodation and local variation {#spike-frequency-accommodation}
 
 Spike frequency accommodation ($SFA$) is calculated from the inter-spike intervals in a train of action potentials. $ISI_{\mathrm{first}}$ is the first inter-spike interval in the spike train, and $ISI_{\mathrm{last}}$ is the final inter-spike interval.
 
@@ -122,10 +122,10 @@ $$
 SFA_{\mathrm{divisor}} = \frac{ISI_{\mathrm{first}}}{ISI_{\mathrm{last}}}
 $$
 
-### Local variance
+### Local variation
 
-The local variance ($LV$) method was introduced by @shinomoto2003:
+Local variation ($L_V$), introduced by @shinomoto2003, measures irregularity between consecutive inter-spike intervals. For $n$ inter-spike intervals:
 
 $$
-SFA_{LV} = \frac{1}{n - 1}\sum_{i=1}^{n-1}\frac{3\left(ISI_i - ISI_{i+1}\right)^2}{\left(ISI_i + ISI_{i+1}\right)^2}
+L_V = \frac{1}{n - 1}\sum_{i=1}^{n-1}\frac{3\left(ISI_i - ISI_{i+1}\right)^2}{\left(ISI_i + ISI_{i+1}\right)^2}
 $$

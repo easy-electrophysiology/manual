@@ -6,7 +6,7 @@ title: "Curve fitting"
 
 Up to six different fits can be applied simultaneously -- this is useful for recording protocols requiring measurement of multiple evoked events (e.g. paired-pulse recordings with a seal-checking voltage step). All curve fitting analysis is conducted on the primary input channel.
 
-Curve fitting analysis fits a curve for every record in the file by default. To select specific records to analyze set the [Records to Analyze]{.ui-label} box at the bottom of the *Curve Fitting* analysis panel.
+Curve fitting analysis fits a curve for every record in the file by default. To select specific records to analyze set the [Records to Analyze](analysis-overview.qmd#records-to-analyze){.ui-label} box at the bottom of the *Curve Fitting* analysis panel.
 
 ## Curve fitting regions
 
@@ -28,11 +28,22 @@ Options for conducting curve fitting analysis are accessed by clicking the [Curv
 
 -   [Link Baseline]{.ui-label} -- By default the baseline and measure regions are linked i.e. moving the baseline region will move the measure region and vice-versa. This option switches between linking and unlinking the baseline and measure regions so they can be moved separately.
 
-![Curve Fitting Analysis. Curve-fitting boundaries define the experimental and baseline regions. Experimental regions indicate the data over which to fit each curve, while the baseline region defines the data used to calculate the baseline.](images/media/image7.png){width="8.6in" height="4.7in"}
+![Curve Fitting Analysis. Curve-fitting boundaries define the measure and baseline regions. Measure regions indicate the data over which to fit each curve, while the baseline region defines the data used to calculate the baseline.](images/media/image7.png){width="8.6in" height="4.7in"}
+
+## Setting exact region positions
+
+The [Region Positions]{.ui-label} window (on the *Curve Fitting* left-hand panel) provides the option to set the curve fitting region positions numerically. The region position times are in seconds, relative to the
+start of the record.
+
+The position of regions may be saved so they are maintained across Easy Electrophysiology sessions. Use [Reset to Defaults]{.ui-label} to restore the region to its previously saved positions.
+
+Note that if the saved times of a region do not exist in a new recording, the bounds will bunch at the recording edge.
+
+Region positions can be reset to factory defaults by clicking [Options]{.ui-label} › [Reset Options to Factory Defaults]{.ui-label} › [Curve Fitting Positions]{.ui-label}.
 
 ## Available methods
 
-Summary statistics or functions to fit to the data within the measure region can be selected, along with starting and boundary coefficients, on the [Curve Fitting Options]{.ui-label} window. Following analysis, the baseline, peak, amplitude (peak minus baseline) and coefficients of the best-fit curve are shown in the [Table]{.ui-label} tab table.
+Summary statistics or functions to fit to the data within the measure region can be selected, along with starting and boundary coefficients, on the [Curve Fitting Options]{.ui-label} window. Following analysis, the baseline, peak, amplitude (peak minus baseline) and coefficients of the best-fit curve are shown in the [Table]{.ui-label} tab.
 
 The mathematical formulas for all functions can be found in [*Appendix I*](mathematical-formulas.qmd#curve-fitting-functions) of this documentation, and their implementation at our [GitHub](https://github.com/easy-electrophysiology/easy-electrophysiology-analysis). Please see below for a full list of parameters and functions:
 
@@ -67,9 +78,3 @@ The starting coefficients of exponential fits are estimated from the data (see [
 For all functions, default starting coefficients and bounds can be overridden in the [Curve Fitting Options]{.ui-label} window.
 
 ![Curve Fitting Analysis Options. The window contains options for setting starting coefficients and boundaries, displaying regions, and fitting up to six curves simultaneously.](images/media/image8.png)
-
-## Setting exact region positions
-
-The [Region Positions]{.ui-label} window (on the *Curve Fitting* left-hand panel) provides the option to set the curve fitting region positions numerically. Further, the position of regions may be saved so they are maintained across Easy Electrophysiology sessions. 
-
-Note that if the saved times of a region do not exist in a new recording, the bounds will bunch at the recording edge. Region positions can be reset to factory defaults by clicking [Options]{.ui-label} › [Reset Options to Factory Defaults]{.ui-label} › [Curve Fitting Positions]{.ui-label}.

@@ -10,8 +10,6 @@ Turning *Batch Mode* on ([File]{.ui-label} › [Batch Mode]{.ui-label} › [On]{
 
 It is not possible to mix current clamp and voltage clamp recordings in *Batch Mode.* To load a voltage clamp file after a current-clamp file (or vice-versa) it will be necessary to turn off *Batch Mode* (which will clear the results table on new file load).
 
-In batch mode, [Records to Analyze]{.ui-label} settings will not be changed when the next file is loaded (by default, they are set to the start and stop times of the new file).
-
-![Analyzing in Batch Mode. Results from Action Potential Counting analysis of four files are displayed sequentially on the [Table]{.ui-label} tab. Batch Mode can be enabled from [File]{.ui-label} › [Batch Mode]{.ui-label}.](images/media/image39.png)
+![Analyzing in Batch Mode. Results from Action Potential Counting analysis of two files are displayed sequentially on the [Table]{.ui-label} tab. Batch Mode can be enabled from [File]{.ui-label} › [Batch Mode]{.ui-label}.](images/media/image39.png)
 
 In *Batch Mode* analysis can be deleted from the analysis results table by right-clicking the first row of the table and selecting [Delete analysis]{.ui-label}.
