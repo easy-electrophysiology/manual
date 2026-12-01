@@ -7,6 +7,8 @@ toc-depth: 5
 
 Easy Electrophysiology provides two options for events detection, *Events Template Matching* and *Events Thresholding*. For simplicity, all relevant options, graphs and results tables are shared between these *Events* detection methods (e.g. running an events analysis with *Template Matching* will overwrite a previous analysis with *Thresholding*).
 
+Use the [Records to Analyze](analysis-overview.qmd#records-to-analyze){.ui-label} box at the bottom of the analysis panel to restrict analysis to a range of records.
+
 ## Event detection
 
 Both event-detection approaches share a range of settings that control event detection and exclusion. These are described in [Events options](#events-options) below.

@@ -46,7 +46,7 @@ Open [Analysis]{.ui-label} › [Table Options]{.ui-label} to select the calculat
 -   [Standard Deviation (SD)]{.ui-label}
 -   [Standard Error (SE)]{.ui-label}
 
-At least one statistic must be selected. Parameters for which summary statistics are not meaningful, such as record number and event time, are omitted. A [Count]{.ui-label} column reports the number of rows summarized. For [*Events*](event-detection-and-analysis.qmd) and [*AP Kinetics*](action-potential-kinetics.qmd), this equals the number of events or action potentials; for other analyses, it equals the number of records.
+At least one statistic must be selected. Parameters for which summary statistics are not meaningful, such as record number and peak time, are omitted. A [Count]{.ui-label} column reports the number of rows summarized. For [*Events*](event-detection-and-analysis.qmd) and [*AP Kinetics*](action-potential-kinetics.qmd), this equals the number of events or action potentials; for other analyses, it equals the number of records.
 
 ### Calculation and table layout
 

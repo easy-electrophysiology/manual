@@ -101,7 +101,7 @@ For example, for bins spanning $0$--$1$, $1$--$2$, and $2$--$3$, the x-axis valu
 
 -   [Right Edge]{.ui-label} -- $1$, $2$, $3$
 
-![Events Frequency Plots. Cumulative probability and histogram plots of decay-time frequency data. Line and fill colour, line thickness, marker size, axis limits, and grid lines can be customized.](images/media/image22.png)
+![Events Frequency Plots. Cumulative probability and histogram plots of decay-time frequency data. Line and fill colour, line thickness, marker size, axis limits, and grid lines can be customized.](images/media/image22.png){width="65%"}
 
 Note that when calculating inter-event interval for multi-record files, the IEI between the last event of a record and first event of the following record will be ignored unless records are time-contiguous.
 

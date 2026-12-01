@@ -7,3 +7,5 @@ Easy Electrophysiology can save the current settings for later use. Default opti
 Clicking [Reset to Default]{.ui-label} will reset all options on the relevant panel or window to their default settings (e.g. if they were changed after starting the software).
 
 To reset settings to the Easy Electrophysiology defaults (that are set when the software is first downloaded), click [Options]{.ui-label} › [Reset to Factory Defaults]{.ui-label} and choose the options to reset.
+
+The [Records to Analyze](analysis-overview.qmd#records-to-analyze){.ui-label} settings are not included in saved defaults, as these settings are typically changed often and used flexibly.

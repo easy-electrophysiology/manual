@@ -2,29 +2,41 @@
 title: "Action potential counting"
 ---
 
-*Action Potential Counting* analysis provides automatic detection of action potentials (APs) and calculation of:
-
--   Rheobase
-
--   First-spike latency
+*AP Counting* provides automatic detection of action potentials (APs) and calculation of:
 
 -   Inter-spike interval
-
 -   Spike-frequency accommodation
+-   Local variation of inter-spike intervals
+-   First-spike latency
+-   Rheobase
 
 ## Run spike counting analysis
 
-Clicking the [Count APs]{.ui-label} button on the *Action Potential Counting* analysis panel will run the analysis. By default, every record in the file is analyzed. To select specific records to analyze set the [Records to Analyze]{.ui-label} box at the bottom of the analysis panel.
+Clicking the [Detect APs]{.ui-label} button on the *AP Counting* analysis panel will run the analysis. By default, every record in the file is analyzed. To select specific records to analyze, set the [Records to Analyze](analysis-overview.qmd#records-to-analyze){.ui-label} box at the bottom of the analysis panel.
 
-To restrict the analysis to a specific time period, click [Set bounds]{.ui-label}. To change the spike-detection algorithm, use the drop-down menu in the [Thresholding]{.ui-label} box on the analysis panel. More detail on these detection algorithms is given below.
-
-To calculate the rheobase, $I_\mathrm{m}$ input is required. This can be initialized by clicking the [Im]{.ui-label} checkbox. See [*Input resistance*](input-resistance.qmd) for more detail on $I_\mathrm{m}$ measurement.
+To restrict the analysis to a specific time period, click [Set bounds]{.ui-label}. To change the spike-detection algorithm, use the drop-down menu in the [Detection]{.ui-label} box on the analysis panel. More detail on these detection algorithms is given below.
 
 ![Action Potential Counting. Detected action potentials are marked with filled red circles at their peaks. Double-click a peak to discard it, or use [Manual Select]{.ui-label} to add an undetected action potential.](images/media/image24.png){width="100%"}
 
+To keep settings after closing and reopening the software, use [Save as Defaults](saving-and-resetting-default-options.qmd){.ui-label} at the bottom of the *AP Counting* panel. This also saves the region positions for bounds analysis and manually entered current-step values. The [Records to Analyze](analysis-overview.qmd#records-to-analyze){.ui-label} range is not saved.
+
 ## Spike detection methods
 
-Three spike-detection algorithms are provided -- [Auto. Threshold Record]{.ui-label}, [Auto. Threshold Spike]{.ui-label}, and [Manual Threshold]{.ui-label} -- which differ in their sensitivity and approach.
+Three spike-detection algorithms are provided, [Auto. Threshold Record]{.ui-label}, [Auto. Threshold Spike]{.ui-label}, and [Manual Threshold]{.ui-label}, which differ in their sensitivity and approach.
+
+
+### Detection approaches
+
+-   [Auto. Threshold Spike]{.ui-label} -- Detects action potentials using the threshold parameters described below. This option is useful for dynamic spike waveforms and instances where non-linear trends in the peak amplitudes preclude use of a straight-line threshold.
+
+-   [Auto. Threshold Record]{.ui-label} -- Provides a robust alternative to individual action potential detection by averaging across all detected spikes to generate an absolute threshold.
+
+	First, an [Auto. Threshold Spike]{.ui-label} approach is used to detect action potentials. Then, the median amplitude mid-point $V_\mathrm{m}$ is calculated from all detected action potentials. This is used as a straight-line threshold over which any spike crossing is considered an action potential.
+
+	This method reduces the number of erroneously detected action potentials, particularly in noisy data as edge-case spikes are downweighted. This is the default setting for spike detection.
+
+-   [Manual Threshold]{.ui-label} -- The simplest method. When selected, a red threshold bar appears on the plot. Any spike which rises above then falls below this threshold will be counted as an action potential.
+
 
 ### Detection parameters
 
@@ -42,54 +54,75 @@ Automatic spike detection uses five parameters to detect spikes:
 
 These parameters can be adjusted through [Options]{.ui-label} › [Action Potential Counting Options]{.ui-label}.
 
-### Detection approaches
+Defaults for these detection parameters are saved separately from the defaults on the *AP Counting* analysis panel.
 
--   [Auto. Threshold Spike]{.ui-label} -- Detects action potentials using the threshold parameters described above. This option is useful for dynamic spike waveforms and instances where non-linear trends in the peak amplitudes preclude use of a straight-line threshold.
+![Action Potential Counting Options. Analysis using a manual threshold and restricted to a selected region. Mean inter-spike interval and spike-frequency accommodation are calculated automatically.](images/media/image25.png){width="100%"}
 
--   [Auto. Threshold Record]{.ui-label} -- Provides a robust alternative to individual action potential detection by averaging across all detected spikes to generate an absolute threshold.
 
-	First, an [Auto. Threshold Spike]{.ui-label} approach is used to detect action potentials. Then, the median amplitude mid-point $V_\mathrm{m}$ is calculated from all detected action potentials. This is used as a straight-line threshold over which any spike crossing is considered an action potential.
+## AP Counting Metrics
 
-	This method reduces the number of erroneously detected action potentials, particularly in noisy data as edge-case spikes are downweighted. This is the default setting for spike detection.
+### [Mean ISI]{.ui-label}
 
--   [Manual Threshold]{.ui-label} -- The simplest method. When selected, a red threshold bar appears on the plot. Any spike which rises above then falls below this threshold will be counted as an action potential.
+The mean inter-spike interval (ISI) is calculated automatically. The ISI is calculated as the difference between the times of consecutive action potential peaks.
+
+### [SFA (divisor method)]{.ui-label}
+
+Spike frequency accommodation (SFA) refers to a reduction in firing rate during a prolonged current injection. It can be measured by
+dividing the first ISI of the spike train by its final ISI.
+
+### [Local Variation]{.ui-label}
+
+Introduced by @shinomoto2003, this measure quantifies variation between
+consecutive inter-spike intervals
+(see [*Appendix I*](mathematical-formulas.qmd#spike-frequency-accommodation)).
+
+### [First-spike latency]{.ui-label}
+
+The first spike latency is defined as the time it takes for the first action potential to fire from the start of the current injection.
+If selected, users will be prompted to input the time (in seconds) that the current injection starts.
+First spike latency will be calculated for all analyzed records that contain action potentials.
+
+### Current injection, ([Im]{.ui-label}) {#current-injection-im}
+
+Current injections are required for [rheobase](#rheobase) calculation and may also be useful for downstream
+input–output (I–O) analysis. Measuring or manually entering current injections is enabled by clicking the [Im]{.ui-label} checkbox.
+
+If the recording has a current trace as a secondary channel, check [Im]{.ui-label} and select [Bounds]{.ui-label}.
+The baseline region and steady-state region will appear and should be positioned before (baseline) and during
+(steady state) the current injections.
+
+To create a current injection protocol if the recording does not have one, use [Generate Stim. Protocol](generate-stimulus-protocol.qmd){.ui-label}.
+
+Alternatively, select [User-input]{.ui-label} to enter the current steps manually. For each record, enter the
+baseline-subtracted current step. For example, if an injection goes from $-50$ to $-30\ \mathrm{pA}$, enter
+$20\ \mathrm{pA}$. You must enter one step for every record.
+
+### [Rheobase]{.ui-label} {#rheobase}
+
+Rheobase refers to the smallest current injection that elicits an action potential. [Current injections (Im)](#current-injection-im)
+are required to compute the rheobase.
+
+The rheobase can be calculated as:
+
+-   [Record]{.ui-label} -- $I_\mathrm{m}$ injection for the record at which the first AP is detected
+    (baseline subtracted).
+
+-   [Exact]{.ui-label} -- $I_\mathrm{m}$ at the exact time-point of the first detected AP peak (baseline subtracted).
+
+For [Record]{.ui-label}, when using [Bounds]{.ui-label}, the current injection
+($\Delta I_\mathrm{m} = \text{steady state} - \text{baseline}$) on the first record with a spike is used.
+When using [User-input]{.ui-label}, the current step entered for that record is used.
+
+For [Exact]{.ui-label}, the $I_\mathrm{m}$ at the first AP peak (minus baseline) is used (i.e. steady state and
+$\Delta I_\mathrm{m}$ are ignored for [Exact]{.ui-label} rheobase calculation). [User-input]{.ui-label} is not supported
+for [Exact]{.ui-label} rheobase calculation.
 
 ## Manual spike selection and editing
 
-Following AP counting, detected events may be discarded or undetected events manually selected.
+Following *AP Counting*, detected events may be discarded or undetected events manually selected.
 
-To select an AP, click the [Manual Select]{.ui-label} button on the *Action Potential Counting* panel. The cursor will change to a crosshair and clicking and dragging on the graph will draw a circle allowing selection of an AP peak. To allow maximum flexibility, these selections are not thresholded and the maximum $V_\mathrm{m}$ in the selected region will be taken as the new spike peak.
+To select an AP, click the [Manual Select]{.ui-label} button on the *AP Counting* panel. The cursor will change to a crosshair and clicking and dragging on the graph will draw a circle allowing selection of an AP peak. To allow maximum flexibility, these selections are not thresholded and the maximum $V_\mathrm{m}$ in the selected region will be taken as the new spike peak.
 
 To discard detected APs, click twice on the filled red circle at the peak of an AP. The first click will prime the AP for deletion (the peak circle will turn blue) and the second click will delete the event from analysis.
 
 Manual editing of detected action potentials will update all existing results (e.g. rheobase, first-spike latency, mean inter-spike interval, spike-frequency accommodation).
-
-## Action Potential Counting Options
-
-### [Rheobase]{.ui-label}
-
-Rheobase refers to the smallest current injection that elicits an action potential. Rheobase analysis is enabled when the [Im]{.ui-label} checkbox is active (see [*Input resistance*](input-resistance.qmd) for details on $I_\mathrm{m}$ calculation in current-clamp mode).
-
-The rheobase can be calculated as:
-
--   [Record]{.ui-label} -- $I_\mathrm{m}$ injection for the record at which the first AP is detected.
-
--   [Exact]{.ui-label} -- $I_\mathrm{m}$ at the exact time-point of the first detected AP peak.
-
-### [First-spike latency]{.ui-label}
-
-The first spike latency is defined as the time from the start of the $I_\mathrm{m}$ injection to the peak of the first action potential. If selected, users will be prompted to input the time (in seconds) that the $I_\mathrm{m}$ injection starts. First spike latency will be calculated for all records that contain action potentials.
-
-### [Inter-spike interval]{.ui-label}
-
-The mean difference between the times of consecutive action potential peaks (i.e. the inter-spike-interval, ISI).
-
-### [Spike freq. accommodation]{.ui-label}
-
-Spike frequency accommodation (SFA) refers to a reduction in firing rate during a prolonged current injection. Two methods of SFA measurement are provided:
-
--   [Divisor Method]{.ui-label} -- The first ISI of the spike train divided by the final ISI in the spike train.
-
--   [Local Variance]{.ui-label} -- Introduced by @shinomoto2003, this measure captures the degree of irregularity of neuronal firing from the local variation of inter-spike intervals across the spike train (see [*Appendix I*](mathematical-formulas.qmd)).
-
-![Action Potential Counting Options. Analysis using a manual threshold and restricted to a selected region. [More Analysis]{.ui-label} provides first-spike latency, inter-spike interval, and spike-frequency accommodation options.](images/media/image25.png){width="100%"}

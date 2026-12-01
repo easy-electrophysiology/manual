@@ -78,6 +78,7 @@ jobs:
           rm -rf "publish/versions/$version"
           mkdir -p "publish/versions/$version"
           cp -a book/_site/. "publish/versions/$version/"
+          python3 scripts/update_archive_navigation.py publish
           touch publish/.nojekyll
 
       - name: Deploy to gh-pages

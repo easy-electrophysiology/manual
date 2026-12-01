@@ -16,7 +16,7 @@ When *Burst Analysis* is run, the main plot updates to display the detected burs
 
 Note that in the software, a detected spike or event is called 'spike' in *AP Kinetics* mode and an 'event' in *Events* mode. 
 
-![Burst Detection Events. Detected bursts are shown in different colours with automatically generated labels. Colours are assigned randomly to distinguish nearby bursts.](images/media/image36.png){width="8.6in" height="4.7in"}
+![Burst Detection Events. Detected bursts are shown in different colors with automatically generated labels.](images/media/image36.png){width="8.6in" height="4.7in"}
 
 ### Summary statistics
 

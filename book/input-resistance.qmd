@@ -2,35 +2,65 @@
 title: "Input resistance"
 ---
 
-*Input Resistance* analysis provides a convenient interface for measuring the input resistance and voltage sag and hump in current-clamp mode.
+*Input Resistance* analysis provides a convenient interface for measuring input resistance in current-clamp and
+voltage-clamp recordings, and [voltage sag and hump](#sag-and-hump-analysis) in current-clamp mode.
 
-To calculate input resistance, the changes in membrane voltage ($\Delta V_\mathrm{m}$) and membrane current ($\Delta I_\mathrm{m}$) must be determined from the data; $I_\mathrm{m}$ injections can also be entered manually. Input resistance is calculated as the slope of an ordinary least-squares linear fit, where $x = \Delta I_\mathrm{m}$ and $y = \Delta V_\mathrm{m}$, using SciPy's `linregress` with a fitted intercept. If only one record is analyzed, $R_\mathrm{i}$ is calculated as $\Delta V_\mathrm{m} / \Delta I_\mathrm{m}$.
+For input resistance calculations, voltage is measured in $\mathrm{mV}$ and current is converted from $\mathrm{pA}$
+to $\mathrm{nA}$, giving input resistance in $\mathrm{M\Omega}$.
 
-For input resistance calculations, voltage is specified in $\mathrm{mV}$ and current in $\mathrm{nA}$, giving input resistance in $\mathrm{M\Omega}$.
+To calculate input resistance, $\Delta V_\mathrm{m}$ and $\Delta I_\mathrm{m}$ must both be known. The $\Delta$
+represents the change in voltage or current, calculated as steady state minus baseline.
 
-Options for analyzing the voltage sag (for negative $I_\mathrm{m}$ injections) or hump (for positive $I_\mathrm{m}$ injections) are also provided.
+To keep *Input Resistance* settings after closing and reopening the software, use
+[Save as Defaults](saving-and-resetting-default-options.qmd){.ui-label}.
+This also saves region positions and manually entered stimulus values.
 
 ## Calculating ΔVm and ΔIm
 
-The [Im Period to Average]{.ui-label} menu provides three methods for obtaining $\Delta I_\mathrm{m}$ and $\Delta V_\mathrm{m}$:
+The voltage (ΔVm) and current (ΔIm) steps must be computed to calculate input resistance. These are
+defined as the steady state measurement minus the baseline measurement.
 
--   [From Data (Bounds)]{.ui-label} -- Calculates $\Delta V_\mathrm{m}$ and $\Delta I_\mathrm{m}$ as the difference between data in the [Baseline]{.ui-label} and [Measure]{.ui-label} regions. These regions are displayed automatically on the $V_\mathrm{m}$ and $I_\mathrm{m}$ plots. The baseline is the mean between the two baseline-region boundaries and is displayed as a horizontal red line. The measured value is the mean of the data within the measure region.
+The [Im]{.ui-label} group in current-clamp mode, or [Vm]{.ui-label} group in voltage-clamp mode, provides two
+methods for specifying the stimulus:
 
-	Alternatively, the current-injection protocol start and stop times can be used to position the baseline and measure regions.
+-   [Bounds]{.ui-label} -- Calculates $\Delta V_\mathrm{m}$ and $\Delta I_\mathrm{m}$ as the difference between
+    the mean values in the steady-state and baseline regions. These regions are displayed on the
+    $V_\mathrm{m}$ and $I_\mathrm{m}$ plots. Position the baseline region before the stimulus and the
+    steady-state region during the stimulus. The baseline mean is displayed as a horizontal red line.
 
--   [From Data (Start/Stop)]{.ui-label} -- Uses the known start and stop times of the current injection. Select this mode and click [Set Im]{.ui-label} to enter the times. The baseline is averaged from the start of the record to the start of the $I_\mathrm{m}$ injection, and the measured data are averaged from the start of the injection to its end.
+    Use [Region Positions]{.ui-label} to set the baseline and steady-state region boundaries numerically.
+    Times are in seconds, relative to the start of the record.
 
-	A padding of $n$ samples around the injection start and stop times accounts for a non-instantaneous $\Delta I_\mathrm{m}$. Set the padding under [Options]{.ui-label} › [Misc. Options]{.ui-label} › [Current Clamp User-Im Protocol Options]{.ui-label}; the default is $10$ samples.
+-   [Enter Im]{.ui-label} / [Enter Vm]{.ui-label} -- Allows stimulus steps to be entered directly. Select this
+    mode, click [Set Values]{.ui-label}, and enter the baseline-subtracted current step in $\mathrm{pA}$
+    (current clamp) or voltage step in $\mathrm{mV}$ (voltage clamp). The number of entered steps must match
+    the number of records selected for analysis. The response on the primary channel is still measured using
+    the baseline and steady-state regions.
 
--   [User-Input]{.ui-label} -- Allows current-injection steps to be entered directly in the case the trace is not available. Select this mode, click [Set Im]{.ui-label}, and enter the $I_\mathrm{m}$ injection for each record. The number of entered injections must match the number of records selected for analysis.
+The [Bounds]{.ui-label} option is available when a secondary recording channel is included in the file.
+If the stimulus channel is missing, you can create one with [File]{.ui-label} › [Generate Stim. Protocol]{.ui-label} or enter
+the stimulus steps manually.
 
-	For rheobase analysis in [*Action potential counting*](action-potential-counting.qmd), a ramp protocol can be specified for exact rheobase calculation by selecting the [Ramp]{.ui-label} tab and entering the current-stimulation protocol.
+![Input Resistance Analysis. Regions used to calculate the changes in membrane voltage and current are displayed on the graph. Each change is measured between the baseline and steady-state regions.](images/media/image26.png){width="100%"}
 
-![Input Resistance Analysis. Regions used to calculate the changes in membrane voltage and current are displayed on the graph. Each change is measured between the baseline and experimental regions.](images/media/image26.png){width="100%"}
+## Calculating input resistance (current clamp)
 
-## Region and current options
+Input resistance is calculated as the slope of an ordinary least-squares linear fit, where
+$x = \Delta I_\mathrm{m}$ and $y = \Delta V_\mathrm{m}$.
+The slope gives $R_\mathrm{i}$ in $\mathrm{M\Omega}$. If only one record is analyzed, $R_\mathrm{i}$ is calculated
+as $\Delta V_\mathrm{m} / \Delta I_\mathrm{m}$.
 
--   [Round Im]{.ui-label} -- When current is calculated from the data, the measured $I_\mathrm{m}$ steps can be rounded according to the injection protocol. Select [Round Im]{.ui-label} from the [Im Options]{.ui-label} menu on the [Table]{.ui-label} tab. Although the rounding algorithm accounts for noise using the injection protocol, cross-check the rounded values for stray $I_\mathrm{m}$ measurements.
+## Calculating input resistance (voltage clamp)
+
+In voltage-clamp mode, conductance is calculated as the slope of an ordinary least-squares linear fit, where
+$x = \Delta V_\mathrm{m}$ and $y = \Delta I_\mathrm{m}$.
+With voltage in $\mathrm{mV}$ and current in $\mathrm{nA}$, the slope gives conductance $G$ in $\mathrm{\mu S}$.
+Input resistance is the inverse, $R_\mathrm{i} = 1 / G$, in $\mathrm{M\Omega}$.
+
+If only one record is analyzed, $G = \Delta I_\mathrm{m} / \Delta V_\mathrm{m}$ and input resistance is
+calculated as its inverse. Sag and hump analysis is not available in voltage-clamp mode.
+
+## Region options
 
 -   [Link Im to Vm]{.ui-label} -- When region boundaries are shown on both $V_\mathrm{m}$ and $I_\mathrm{m}$ plots, select [View]{.ui-label} › [Region Options]{.ui-label} › [Link Im to Vm]{.ui-label} to link their positions. Moving a $V_\mathrm{m}$ boundary then moves the corresponding $I_\mathrm{m}$ boundary, and vice versa. This option is off by default.
 
@@ -38,18 +68,24 @@ The [Im Period to Average]{.ui-label} menu provides three methods for obtaining 
 
 ![Input Resistance Results displayed on the [Table]{.ui-label} tab. [Plot Fit]{.ui-label} displays the linear fit used to calculate input resistance together with the line coefficients.](images/media/image27.PNG){width="100%"}
 
+## Input resistance plot
+
+Click [Plot Fit]{.ui-label} on the [Table]{.ui-label} tab to display the fitted line and coefficients.
+In current-clamp mode, the plot shows $\Delta V_\mathrm{m}$ ($\mathrm{mV}$, y-axis) against
+$\Delta I_\mathrm{m}$ ($\mathrm{nA}$, x-axis). In voltage-clamp mode, it shows
+$\Delta I_\mathrm{m}$ ($\mathrm{nA}$, y-axis) against $\Delta V_\mathrm{m}$ ($\mathrm{mV}$, x-axis), with
+conductance and input resistance displayed. This plot is only available when more than one record is analyzed.
+
 ## Sag and hump analysis
 
 Many neuronal types display a pronounced $V_\mathrm{m}$ deflection following negative (sag) or positive (hump) current injection that decays to the steady-state response. Options are provided for finding the sag or hump peak within a specified time window (the [Calculate Sag / Hump]{.ui-label} box).
 
-The detected peak can follow the direction of the voltage deflection or be forced to always use a minimum or maximum. Select the method from [Calculate Sag / Hump]{.ui-label}:
+The detected peak can follow the direction of the current deflection or be forced to always use a minimum or maximum. Select the method from [Calculate Sag / Hump]{.ui-label}:
 
 -   [Peak - Direction of Current]{.ui-label} -- Uses a minimum for a negative $I_\mathrm{m}$ deflection and a maximum for a positive deflection.
 -   [Peak - Always Minimum]{.ui-label} -- Always uses the minimum value in the search period.
 -   [Peak - Always Maximum]{.ui-label} -- Always uses the maximum value in the search period.
 
-The sag or hump position is marked on the plot with a red circle. Its peak voltage deflection is the difference between peak $V_\mathrm{m}$ and the steady-state $V_\mathrm{m}$ response. The sag or hump ratio is the sag or hump divided by the peak voltage deflection from baseline.
-
-## Input resistance plot
-
-A plot of $\Delta V_\mathrm{m}$ (y-axis) against $\Delta I_\mathrm{m}$ (x-axis), with the fitted line and coefficients, is available by clicking [Plot Fit]{.ui-label} on the [Table]{.ui-label} tab. This plot is available only when more than one record is analyzed.
+The sag or hump peak is marked on the plot with a red circle. The sag or hump amplitude is calculated as peak
+$V_\mathrm{m}$ minus steady-state $V_\mathrm{m}$. The ratio is this amplitude divided by the voltage deflection
+from baseline to the peak.

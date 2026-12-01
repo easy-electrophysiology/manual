@@ -66,12 +66,10 @@ computing the power spectral density for each segment. This is implemented using
 
 ::: {#fig-spectrogram-example layout-ncol="1"}
 
-![](images/media/spectral-analysis-spectrogram-data.png){width="100%"}
-
-![](images/media/spectral-analysis-example-data.png){style="display: block; width: 87.27%; margin-left: 3.27%; margin-right: auto;"}
+![](images/media/spectral-analysis-combined.png){width="100%"}
 
 Spectrogram example. Power spectral density is displayed across time and
-frequency. The selected data from which the spectrogram is computed is shown below it.
+frequency. The selected data from which the spectrogram is computed is shown above it.
 
 :::
 

@@ -1,6 +1,8 @@
 project:
   type: book
   output-dir: _site
+  post-render:
+    - python ../scripts/prepare_preview_archives.py
   render:
     - "*.qmd"
   resources:
@@ -59,6 +61,7 @@ book:
         - normalize-time.qmd
         - cut-trace-length.qmd
         - reset-to-raw-data.qmd
+    - generate-stimulus-protocol.qmd
     - part: "Saving and export"
       chapters:
         - saving-data-and-analysis-results.qmd
@@ -82,3 +85,6 @@ format:
     number-sections: false
     fig-align: center
     link-external-newwindow: true
+    include-after-body:
+      - assets/image-links.html
+      - assets/version-selector.html

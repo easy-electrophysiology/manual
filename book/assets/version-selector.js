@@ -2,15 +2,20 @@
   "use strict";
 
   const hostedSiteRoot = "/manual/";
-  const fallbackVersions = [{ version: "2.8.0", label: "2.8.0" }];
+  const buildVersion = document.currentScript.dataset.version;
+  const fallbackVersions = [{ version: buildVersion, label: buildVersion }];
 
   function siteRoot() {
-    return window.location.hostname.endsWith("github.io") ? hostedSiteRoot : "./";
+    if (window.location.hostname.endsWith("github.io")) return hostedSiteRoot;
+    const archiveIndex = window.location.pathname.indexOf("/versions/");
+    return archiveIndex >= 0
+      ? window.location.pathname.slice(0, archiveIndex + 1)
+      : new URL("./", window.location.href).pathname;
   }
 
   function currentVersion(versions) {
     const match = window.location.pathname.match(/\/versions\/([^/]+)\//);
-    return match ? decodeURIComponent(match[1]) : versions[0].version;
+    return match ? decodeURIComponent(match[1]) : buildVersion;
   }
 
   function addLink(menu, label, href, isCurrent) {
@@ -37,18 +42,21 @@
     toggle.setAttribute("role", "button");
     toggle.setAttribute("data-bs-toggle", "dropdown");
     toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", `Documentation version ${selected}`);
+    toggle.setAttribute("aria-label", `Manual version ${selected}`);
     toggle.textContent = `v${selected}`;
 
     const menu = document.createElement("ul");
     menu.className = "dropdown-menu";
-    addLink(menu, `Latest (${versions[0].label})`, siteRoot(), !window.location.pathname.includes("/versions/"));
     versions.forEach((entry) => {
       addLink(
         menu,
-        entry.label,
-        `${siteRoot()}versions/${encodeURIComponent(entry.version)}/`,
-        window.location.pathname.includes(`/versions/${entry.version}/`)
+        `v${entry.label}`,
+        entry.version === selected
+          ? window.location.href
+          : entry.version === versions[0].version
+            ? siteRoot()
+            : `${siteRoot()}versions/${encodeURIComponent(entry.version)}/`,
+        entry.version === selected
       );
     });
 

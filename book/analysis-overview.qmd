@@ -2,10 +2,15 @@
 title: "Analysis overview"
 ---
 
-The [Analysis]{.ui-label} window is used to switch between analysis types and can be accessed through [File]{.ui-label} › [Open Analysis Window]{.ui-label}.
-
-The available analyses are determined by the recording type. [*Curve Fitting*](curve-fitting.qmd) and [*Event Detection*](event-detection-and-analysis.qmd) are supported for both voltage-clamp and current-clamp recordings. [*Action Potential Counting*](action-potential-counting.qmd), [*Action Potential Kinetics*](action-potential-kinetics.qmd), and [*Input Resistance*](input-resistance.qmd) are available only for current-clamp recordings.
+The [Analysis]{.ui-label} window is used to switch between analysis types and can be accessed through [File]{.ui-label} › [Select Analysis]{.ui-label} › [Open As Window]{.ui-label}.
 
 For maximum flexibility, each analysis type is independent and can be run concurrently. This means it is possible to switch from one analysis type to another mid-analysis without overwriting results. The relevant plots and results tables will be updated on analysis change.
 
-![Switching analysis. The analysis type can be switched in the [Analysis]{.ui-label} window, opened from [File]{.ui-label} › [Open Analysis Window]{.ui-label}. Switching analysis displays the relevant options in the panel on the left.](images/media/image6.png)
+![Switching analysis. The analysis type can be switched in the [Analysis]{.ui-label} window, opened from [File]{.ui-label} › [Select Analysis]{.ui-label} › [Open As Window]{.ui-label}. Switching analysis displays the relevant options in the panel on the left.](images/media/image6.png)
+
+## Records to Analyze
+
+The [Records to Analyze]{.ui-label} box is available in every analysis mode and can be used to restrict analysis to a range of records.
+This can be useful, for example, when a stimulus protocol covers only some of the records in a file.
+
+The selected range is retained when new files are loaded into the software, but is not saved across sessions by [Save as Default](saving-and-resetting-default-options.qmd){.ui-label}.

@@ -22,9 +22,9 @@ The deconvolution method for template event detection was introduced by @pernia2
 
 Easy Electrophysiology provides a number of options for threshold estimation in *Action Potential Kinetics* analysis, including Method I and II from @sekerli2004 and maximum curvature threshold detection from @rossokhin1992.
 
-## Spike Frequency Accommodation -- Local Variance
+## Local Variation
 
-The Local Variance measure for spike frequency accommodation is from @shinomoto2003.
+The Local Variation measure of firing irregularity is from @shinomoto2003.
 
 ## LogISI
 
